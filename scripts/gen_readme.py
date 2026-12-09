@@ -7,7 +7,8 @@ readme_stamp.py. We mirror them into this profile so the badge + prose never
 drift. shields.io / github-readme-stats badges are live on render and need no
 stamping; only the mirrored corpus numbers do.
 
-Two are mirrored: the rule count and the ATT&CK tactic-category count. The
+Two are mirrored: the rule count and the category count (ATT&CK tactics plus
+code review, one directory each under resources/examples/). The
 second was added after the profile read "13 ATT&CK tactic categories" while
 the corpus had 14 — the rule count was mirrored and stayed right, the tactic
 count was typed by hand here and went stale with nothing to object.
