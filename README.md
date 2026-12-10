@@ -11,7 +11,7 @@ authorization bugs              - <b>Contact</b> -------------------------------
 AI/LLM security                 Email ................... <a href="mailto:winstonrgsocial@gmail.com">winstonrgsocial@gmail.com</a>
 detection rules                 Vulnerability reports ... Privately, on each project repo
                                 - <b>Track record</b> ---------------------------------------------
-                                Published advisories .... 4 (1 with a CVE)
+                                Published advisories .... 5 (1 with a CVE)
                                 Vendor acknowledgements . 1
                                 Nuclei templates merged . 4
                                 Open-source projects .... 6
@@ -23,6 +23,12 @@ The unguarded sibling ... An endpoint, flow or action that skips the check its n
                           enforces. Each advisory below names the guarded neighbor.
 
 - <b>Published advisories</b> ---------------------------------------------------------------------
+<a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">GHSA-9g8m-3434-chjh</a> ..... <b>OpenAthlete</b>: the Garmin webhook took unsigned bodies, though the
+                          Polar and Suunto webhooks in the same module verify theirs.
+                          Anyone who knew a user&#x27;s Garmin ID could revoke the link or
+                          write activities into their calendar.
+                          CWE-306, Medium, fixed after 1.12.1, Dec 2026
+
 <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">GHSA-wc96-jm46-37hh</a> ..... <b>OneUptime</b>: the incoming-call resend-code route skipped the
                           ownership check its SMS and call siblings enforce. Same class
                           as <a href="https://github.com/advisories/GHSA-cw6x-mw64-q6pv">CVE-2026-30959</a>, on a channel that fix did not cover.
