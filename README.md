@@ -30,4 +30,4 @@ Detection templates merged into projectdiscovery/nuclei-templates:
 
 ## Open source
 
-The pinned repositories below include [wrg-sigma-rules](https://github.com/WRG-11/wrg-sigma-rules) (<!--SIGMA_RULES_START-->294<!--SIGMA_RULES_END--> Sigma rules across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> ATT&CK tactic categories, none marked `stable`) and [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab), a vulnerable-by-design MCP server for learning object-level and cross-tenant authorization bugs (BOLA/IDOR). desktop-automation-mcp is Apache-2.0; the others are MIT.
+The pinned repositories below include [wrg-sigma-rules](https://github.com/WRG-11/wrg-sigma-rules) (<!--SIGMA_RULES_START-->294<!--SIGMA_RULES_END--> Sigma rules across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories (the ATT&CK tactics plus code review), none marked `stable`) and [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab), a vulnerable-by-design MCP server for learning object-level and cross-tenant authorization bugs (BOLA/IDOR). desktop-automation-mcp is Apache-2.0; the others are MIT.
