@@ -24,23 +24,23 @@ The unguarded sibling ... An endpoint, flow or action that skips the check its n
 
 - <b>Published advisories</b> ---------------------------------------------------------------------
 <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">GHSA-wc96-jm46-37hh</a> ..... <b>OneUptime</b>: the incoming-call resend-code route skipped the
-CVSS [###.......] 3.1     ownership check its SMS and call siblings enforce. Same class
+                          ownership check its SMS and call siblings enforce. Same class
                           as <a href="https://github.com/advisories/GHSA-cw6x-mw64-q6pv">CVE-2026-30959</a>, on a channel that fix did not cover.
                           CWE-862, Low, fixed in 12.0.0, Aug 2026
 
 <a href="https://github.com/Jexactyl/Jexactyl/security/advisories/GHSA-9xwv-p7r5-5h5p">GHSA-9xwv-p7r5-5h5p</a> ..... <b>Jexactyl</b>: the free-billing order endpoint took a server ID with
 <a href="https://www.cve.org/CVERecord?id=CVE-2026-107854">CVE-2026-107854</a>           no ownership check, though the paid flow had one. With billing
-CVSS [#####.....] 5.4     enabled, any logged-in user could renew or unsuspend another
+                          enabled, any logged-in user could renew or unsuspend another
                           tenant&#x27;s server.
                           CWE-639, Medium, fixed in 4.0.5, Jul 2026
 
 <a href="https://github.com/pelican-dev/panel/security/advisories/GHSA-43h8-3896-wqv5">GHSA-43h8-3896-wqv5</a> ..... <b>Pelican</b>: 6 of the 14 mount endpoints in the Application API
-CVSS [#####.....] 4.7     skipped the ACL check the other 8 enforce, so an API key scoped
+                          skipped the ACL check the other 8 enforce, so an API key scoped
                           mounts: none could still call them.
                           CWE-862, Medium, fixed in 1.0.0-beta35, Jul 2026
 
 <a href="https://github.com/pelican-dev/panel/security/advisories/GHSA-4wxv-r46p-w2f9">GHSA-4wxv-r46p-w2f9</a> ..... <b>Pelican</b>: the admin panel&#x27;s Suspend all and Unsuspend all actions
-CVSS [######....] 5.5     ran with no permission check, while a column in the same
+                          ran with no permission check, while a column in the same
                           component was gated. Any admin who could open a user&#x27;s page
                           could suspend or unsuspend every server of that user.
                           CWE-862, Medium, fixed in 1.0.0-beta35, Jul 2026
