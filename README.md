@@ -15,7 +15,7 @@ detection rules                 Vulnerability reports ... Privately, on each pro
                                 Vendor acknowledgements . 1
                                 Nuclei templates merged . 4
                                 Open-source projects .... 6
-                                Sigma rules ............. <!--SIGMA_RULES_START-->294<!--SIGMA_RULES_END--> across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories
+                                Sigma rules ............. <!--SIGMA_RULES_START-->300<!--SIGMA_RULES_END--> across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories
                                 Verification ............ Each ID below links to its record
 
 - <b>What I look for</b> --------------------------------------------------------------------------
@@ -72,7 +72,7 @@ Detection templates ..... merged into <a href="https://github.com/projectdiscove
 <a href="https://github.com/WRG-11/mcp-objauthz-lab">mcp-objauthz-lab</a> ........ The same bug class as a lab: a vulnerable-by-design MCP server
                           where every scenario has a vulnerable and a fixed build, plus
                           Semgrep rules that find the same shapes in MCP server code. MIT
-<a href="https://github.com/WRG-11/wrg-sigma-rules">wrg-sigma-rules</a> ......... <!--SIGMA_RULES_START-->294<!--SIGMA_RULES_END--> Sigma rules across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories (the ATT&amp;CK tactics plus
+<a href="https://github.com/WRG-11/wrg-sigma-rules">wrg-sigma-rules</a> ......... <!--SIGMA_RULES_START-->300<!--SIGMA_RULES_END--> Sigma rules across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories (the ATT&amp;CK tactics plus
                           code review) for ransomware, threat actors and vulnerabilities
                           in AI/LLM apps and MCP servers; none marked stable. MIT
 Live demos .............. <a href="https://wrg-11.github.io/devguard-scan/">devguard-scan in the browser</a>, <a href="https://wrg-11-prompt-injection-detector.static.hf.space">prompt injection detector</a>
