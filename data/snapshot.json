@@ -1,0 +1,171 @@
+{
+  "advisories": [
+    {
+      "id": "GHSA-rvr2-7mqv-j3g9",
+      "repo": "Agenta-AI/agenta",
+      "url": "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9",
+      "summary": "Read-only Viewer role can read stored LLM provider keys in plaintext",
+      "published": "2026-12-16T13:09:29Z",
+      "severity": "Medium",
+      "score": 6.5,
+      "cwe": [
+        "CWE-200",
+        "CWE-269"
+      ],
+      "cve": null,
+      "patched": "0.133.3"
+    },
+    {
+      "id": "GHSA-9g8m-3434-chjh",
+      "repo": "openathleteorg/openathlete",
+      "url": "https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh",
+      "summary": "Garmin webhook accepts unauthenticated bodies that revoke connections and write data for any Garmin user id",
+      "published": "2026-12-10T09:14:39Z",
+      "severity": "Medium",
+      "score": 4.8,
+      "cwe": [
+        "CWE-306"
+      ],
+      "cve": null,
+      "patched": ""
+    },
+    {
+      "id": "GHSA-wc96-jm46-37hh",
+      "repo": "OneUptime/oneuptime",
+      "url": "https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh",
+      "summary": "Missing ownership check on incoming-call-number resend-verification-code (sibling of CVE-2026-30959)",
+      "published": "2026-08-05T10:52:59Z",
+      "severity": "Low",
+      "score": 3.1,
+      "cwe": [
+        "CWE-862"
+      ],
+      "cve": null,
+      "patched": "12.0.0"
+    },
+    {
+      "id": "GHSA-9xwv-p7r5-5h5p",
+      "repo": "Jexactyl/Jexactyl",
+      "url": "https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p",
+      "summary": "Free-billing order endpoint renews and unsuspends arbitrary servers by ID (missing ownership check)",
+      "published": "2026-07-28T21:17:09Z",
+      "severity": "Medium",
+      "score": 5.4,
+      "cwe": [
+        "CWE-639"
+      ],
+      "cve": "CVE-2026-107854",
+      "patched": "4.0.5"
+    },
+    {
+      "id": "GHSA-43h8-3896-wqv5",
+      "repo": "pelican-dev/panel",
+      "url": "https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5",
+      "summary": "Application API mounts: ACL-scope bypass on association writes (CWE-862)",
+      "published": "2026-07-06T10:32:05Z",
+      "severity": "Medium",
+      "score": 4.7,
+      "cwe": [
+        "CWE-862"
+      ],
+      "cve": null,
+      "patched": "1.0.0-beta35"
+    },
+    {
+      "id": "GHSA-4wxv-r46p-w2f9",
+      "repo": "pelican-dev/panel",
+      "url": "https://github.com/pelican/panel/security/advisories/GHSA-4wxv-r46p-w2f9",
+      "summary": "Filament admin \"Suspend all\"/\"Unsuspend all\" actions: missing authorization (CWE-862)",
+      "published": "2026-07-06T09:43:18Z",
+      "severity": "Medium",
+      "score": 5.5,
+      "cwe": [
+        "CWE-862"
+      ],
+      "cve": null,
+      "patched": "1.0.0-beta35"
+    }
+  ],
+  "templates": [
+    {
+      "number": 16345,
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/16345",
+      "title": "CVE-2026-31831 (Tautulli <= 2.16.1 - Unauthenticated Path Traversal)",
+      "merged": "2026-07-23T04:02:32Z"
+    },
+    {
+      "number": 16335,
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/16335",
+      "title": "CVE-2026-33476 (SiYuan <= v3.6.1 - Unauthenticated Path Traversal)",
+      "merged": "2026-06-11T08:11:41Z"
+    },
+    {
+      "number": 16346,
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/16346",
+      "title": "CVE-2026-25527 (changedetection.io <= 0.52.9 - Unauthenticated Path Traversal)",
+      "merged": "2026-06-08T17:26:17Z"
+    },
+    {
+      "number": 16333,
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/16333",
+      "title": "CVE-2026-26190 (Milvus - Unauthenticated Metrics Port API Access)",
+      "merged": "2026-06-08T05:44:45Z"
+    }
+  ],
+  "sigma": {
+    "categories": {
+      "code_review": 9,
+      "collection": 23,
+      "command_and_control": 12,
+      "credential_access": 35,
+      "defense_impairment": 8,
+      "discovery": 7,
+      "execution": 43,
+      "exfiltration": 8,
+      "impact": 33,
+      "initial_access": 56,
+      "lateral_movement": 8,
+      "persistence": 13,
+      "privilege_escalation": 13,
+      "reconnaissance": 1,
+      "resource_development": 10,
+      "stealth": 21
+    },
+    "status": {
+      "experimental": 254,
+      "test": 46
+    }
+  },
+  "projects": [
+    {
+      "name": "ai-security-toolkit",
+      "url": "https://github.com/WRG-11/ai-security-toolkit",
+      "description": "Offensive & defensive AI/LLM security tools, labs, CTF writeups, and research. Zero-dependency Python toolkit."
+    },
+    {
+      "name": "desktop-automation-mcp",
+      "url": "https://github.com/WRG-11/desktop-automation-mcp",
+      "description": "MCP server that operates only the Windows application windows named in a policy file, and refuses everything else."
+    },
+    {
+      "name": "devguard-scan",
+      "url": "https://github.com/WRG-11/devguard-scan",
+      "description": "Secret scanner that runs in your browser and in CI from the same scan.js. Paste code or drop files and it reports leaked API keys, tokens and private-key blocks, with the value redacted; nothing is uploaded. Also ships a Node CLI and a GitHub Action with SARIF output."
+    },
+    {
+      "name": "mcp-objauthz-lab",
+      "url": "https://github.com/WRG-11/mcp-objauthz-lab",
+      "description": "Vulnerable-by-design MCP server for learning object-level / cross-tenant authorization (BOLA/IDOR) bugs, plus Semgrep rules that find the same shapes in JavaScript/TypeScript, Python, Go, Rust, Java, Kotlin, C#, PHP, Ruby and Swift MCP servers - shipped as a GitHub Action with SARIF output."
+    },
+    {
+      "name": "osint-trust-envelope",
+      "url": "https://github.com/WRG-11/osint-trust-envelope",
+      "description": "Per-source epistemic ceilings for OSINT results: wrap any lookup in an honest trust envelope (verified/inferred/heuristic/unverified). Zero-dependency Python."
+    },
+    {
+      "name": "wrg-sigma-rules",
+      "url": "https://github.com/WRG-11/wrg-sigma-rules",
+      "description": "Sigma rules for ransomware, threat actors and vulnerabilities disclosed in AI/LLM apps and MCP servers, with multi-backend conversion and an MCP server for Claude Code, Codex and Cursor. CI-pinned claims."
+    }
+  ]
+}

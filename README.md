@@ -1,86 +1,136 @@
 # WinstonRedGuard (WRG-11)
 
 <pre>
-<b>WW      WW  RRRRRR      GGGGGG</b>  - <b>WRG-11</b> ---------------------------------------------------
-<b>WW      WW  RR    RR  GG      </b>  Role .................... Solo security researcher
-<b>WW  WW  WW  RRRRRR    GG  GGGG</b>  Focus ................... Missing authorization, BOLA/IDOR
-<b>WWWW  WWWW  RR  RR    GG    GG</b>  Disclosure .............. Coordinated, via private reports
-<b>WW      WW  RR    RR    GGGGGG</b>  Detection ............... Sigma rules, Semgrep, Nuclei
-                                Languages ............... Python, JavaScript
-authorization bugs              - <b>Contact</b> --------------------------------------------------
-AI/LLM security                 Email ................... <a href="mailto:winstonrgsocial@gmail.com">winstonrgsocial@gmail.com</a>
-detection rules                 Vulnerability reports ... Privately, on each project repo
-                                - <b>Track record</b> ---------------------------------------------
-                                Published advisories .... 6 (1 with a CVE)
-                                Vendor acknowledgements . 1
-                                Nuclei templates merged . 4
-                                Open-source projects .... 6
-                                Sigma rules ............. <!--SIGMA_RULES_START-->300<!--SIGMA_RULES_END--> across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories
-                                Verification ............ Each ID below links to its record
+<b>WW      WW  RRRRRR      GGGGGG</b>   - <b>WRG-11</b> ----------------------------
+<b>WW      WW  RR    RR  GG      </b>   Role ....... Solo security researcher
+<b>WW  WW  WW  RRRRRR    GG  GGGG</b>   Focus ...... Missing authorization
+<b>WWWW  WWWW  RR  RR    GG    GG</b>   Detection .. Sigma, Semgrep, Nuclei
+<b>WW      WW  RR    RR    GGGGGG</b>   Reports .... Private, coordinated
 
-- <b>What I look for</b> --------------------------------------------------------------------------
-The unguarded sibling ... An endpoint, flow or action that skips the check its neighbor
-                          enforces. Each advisory below names the guarded neighbor.
+- <b>Track record</b> -------------------------------------------------------
+Advisories ...... 6 published, 1 with a CVE
+Sigma rules ..... 300 in 16 categories
+Nuclei .......... 4 templates merged upstream
+Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
-- <b>Published advisories</b> ---------------------------------------------------------------------
-<a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">GHSA-rvr2-7mqv-j3g9</a> ..... <b>Agenta</b>: the read-only Viewer role could read the stored LLM
-                          provider API keys in plaintext, though the sibling API-key
-                          permission is held back for Developer and above.
-                          CWE-200, Medium, fixed in 0.133.3, Dec 2026
+- <b>Latest advisories</b> --------------------------------------------------
+Dec 2026  <a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">Agenta</a>       Viewers could read stored LLM provider keys
+Dec 2026  <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">OpenAthlete</a>  Garmin webhook accepted unsigned requests
+Aug 2026  <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">OneUptime</a>    Resend-code route skipped the ownership check
+Jul 2026  <a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">Jexactyl</a>     Free orders could renew another user&#x27;s server
+Jul 2026  <a href="https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5">Pelican</a>      6 of 14 mount endpoints ignored the key scope
+Jul 2026  <a href="https://github.com/pelican/panel/security/advisories/GHSA-4wxv-r46p-w2f9">Pelican</a>      Bulk suspend ran without a permission check
 
-<a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">GHSA-9g8m-3434-chjh</a> ..... <b>OpenAthlete</b>: the Garmin webhook took unsigned bodies, though the
-                          Polar and Suunto webhooks in the same module verify theirs.
-                          Anyone who knew a user&#x27;s Garmin ID could revoke the link or
-                          write activities into their calendar.
-                          CWE-306, Medium, fixed after 1.12.1, Dec 2026
-
-<a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">GHSA-wc96-jm46-37hh</a> ..... <b>OneUptime</b>: the incoming-call resend-code route skipped the
-                          ownership check its SMS and call siblings enforce. Same class
-                          as <a href="https://github.com/advisories/GHSA-cw6x-mw64-q6pv">CVE-2026-30959</a>, on a channel that fix did not cover.
-                          CWE-862, Low, fixed in 12.0.0, Aug 2026
-
-<a href="https://github.com/Jexactyl/Jexactyl/security/advisories/GHSA-9xwv-p7r5-5h5p">GHSA-9xwv-p7r5-5h5p</a> ..... <b>Jexactyl</b>: the free-billing order endpoint took a server ID with
-<a href="https://www.cve.org/CVERecord?id=CVE-2026-107854">CVE-2026-107854</a>           no ownership check, though the paid flow had one. With billing
-                          enabled, any logged-in user could renew or unsuspend another
-                          tenant&#x27;s server.
-                          CWE-639, Medium, fixed in 4.0.5, Jul 2026
-
-<a href="https://github.com/pelican-dev/panel/security/advisories/GHSA-43h8-3896-wqv5">GHSA-43h8-3896-wqv5</a> ..... <b>Pelican</b>: 6 of the 14 mount endpoints in the Application API
-                          skipped the ACL check the other 8 enforce, so an API key scoped
-                          mounts: none could still call them.
-                          CWE-862, Medium, fixed in 1.0.0-beta35, Jul 2026
-
-<a href="https://github.com/pelican-dev/panel/security/advisories/GHSA-4wxv-r46p-w2f9">GHSA-4wxv-r46p-w2f9</a> ..... <b>Pelican</b>: the admin panel&#x27;s Suspend all and Unsuspend all actions
-                          ran with no permission check, while a column in the same
-                          component was gated. Any admin who could open a user&#x27;s page
-                          could suspend or unsuspend every server of that user.
-                          CWE-862, Medium, fixed in 1.0.0-beta35, Jul 2026
-
-- <b>Vendor acknowledgement</b> -------------------------------------------------------------------
-<a href="https://usezn.com/security/">SEC-2026-01</a> ............. <b>zn</b> (the local security layer for coding agents): control-plane
-                          endpoints checked the tenant key but not its role, so non-admin
-                          keys could alter policy or consensus state.
-                          High, Sep 2026, credited on the vendor&#x27;s Security Hall of Fame
-
-- <b>Merged upstream</b> --------------------------------------------------------------------------
-Detection templates ..... merged into <a href="https://github.com/projectdiscovery/nuclei-templates">projectdiscovery/nuclei-templates</a>
-<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16345">#16345</a> .................. <b>Tautulli</b> ≤ 2.16.1, unauthenticated path traversal
-                          CVE-2026-31831, merged Jul 2026
-<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16335">#16335</a> .................. <b>SiYuan</b> ≤ v3.6.1, unauthenticated path traversal
-                          CVE-2026-33476, merged Jun 2026
-<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16346">#16346</a> .................. <b>changedetection.io</b> ≤ 0.52.9, unauthenticated path traversal
-                          CVE-2026-25527, merged Jun 2026
-<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16333">#16333</a> .................. <b>Milvus</b>, unauthenticated access to the metrics port API
-                          CVE-2026-26190, merged Jun 2026
-
-- <b>Open source</b> ------------------------------------------------------------------------------
-<a href="https://github.com/WRG-11/mcp-objauthz-lab">mcp-objauthz-lab</a> ........ The same bug class as a lab: a vulnerable-by-design MCP server
-                          where every scenario has a vulnerable and a fixed build, plus
-                          Semgrep rules that find the same shapes in MCP server code. MIT
-<a href="https://github.com/WRG-11/wrg-sigma-rules">wrg-sigma-rules</a> ......... <!--SIGMA_RULES_START-->300<!--SIGMA_RULES_END--> Sigma rules across <!--SIGMA_TACTICS_START-->16<!--SIGMA_TACTICS_END--> categories (the ATT&amp;CK tactics plus
-                          code review) for ransomware, threat actors and vulnerabilities
-                          in AI/LLM apps and MCP servers; none marked stable. MIT
-Live demos .............. <a href="https://wrg-11.github.io/devguard-scan/">devguard-scan in the browser</a>, <a href="https://wrg-11-prompt-injection-detector.static.hf.space">prompt injection detector</a>
-Also pinned ............. <a href="https://github.com/WRG-11/devguard-scan">devguard-scan</a>, <a href="https://github.com/WRG-11/ai-security-toolkit">ai-security-toolkit</a>, <a href="https://github.com/WRG-11/osint-trust-envelope">osint-trust-envelope</a>,
-                          <a href="https://github.com/WRG-11/desktop-automation-mcp">desktop-automation-mcp</a>
+Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" alt="" height="14"></a>
 </pre>
+
+<details>
+<summary><code>advisories</code> what was wrong, and what fixed it</summary>
+
+<pre>
+<a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">GHSA-rvr2-7mqv-j3g9</a>  <b>Agenta</b>, Medium 6.5
+  The read-only Viewer role could read the stored LLM provider API
+  keys in plaintext. When I reported it, the sibling API-key
+  permission started at Developer.
+  CWE-200, CWE-269, fixed in 0.133.3
+
+<a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">GHSA-9g8m-3434-chjh</a>  <b>OpenAthlete</b>, Medium 4.8
+  The Garmin webhook took unsigned bodies, though the Polar and Suunto
+  webhooks in the same module verify theirs. Anyone who knew a user&#x27;s
+  Garmin ID could revoke the link or write activities into their
+  calendar.
+  CWE-306, fixed after 1.12.1
+
+<a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">GHSA-wc96-jm46-37hh</a>  <b>OneUptime</b>, Low 3.1
+  The incoming-call resend-code route skipped the ownership check its
+  SMS and call siblings enforce. Same class as CVE-2026-30959, on a
+  channel that fix did not cover.
+  CWE-862, fixed in 12.0.0
+
+<a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">GHSA-9xwv-p7r5-5h5p</a>  <b>Jexactyl</b>, Medium 5.4
+  The free-billing order endpoint took a server ID with no ownership
+  check, though the paid flow had one. With billing enabled, any
+  logged-in user could renew or unsuspend another tenant&#x27;s server.
+  CWE-639, <a href="https://www.cve.org/CVERecord?id=CVE-2026-107854">CVE-2026-107854</a>, fixed in 4.0.5
+
+<a href="https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5">GHSA-43h8-3896-wqv5</a>  <b>Pelican</b>, Medium 4.7
+  6 of the 14 mount endpoints in the Application API skipped the ACL
+  check the other 8 enforce, so an API key scoped mounts: none could
+  still call them.
+  CWE-862, fixed in 1.0.0-beta35
+
+<a href="https://github.com/pelican/panel/security/advisories/GHSA-4wxv-r46p-w2f9">GHSA-4wxv-r46p-w2f9</a>  <b>Pelican</b>, Medium 5.5
+  The admin panel&#x27;s Suspend all and Unsuspend all actions ran with no
+  permission check, while a column in the same component was gated.
+  Any admin who could open a user&#x27;s page could suspend or unsuspend
+  every server of that user.
+  CWE-862, fixed in 1.0.0-beta35
+
+<a href="https://usezn.com/security/">SEC-2026-01</a>  <b>zn</b>, High, Sep 2026
+  Control-plane endpoints checked the tenant key but not its role, so
+  non-admin keys could alter policy or consensus state. Credited on
+  the vendor&#x27;s Security Hall of Fame.
+</pre>
+
+</details>
+
+<details>
+<summary><code>templates</code> 4 merged into projectdiscovery/nuclei-templates</summary>
+
+<pre>
+<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16345">#16345</a>  <b>Tautulli ≤ 2.16.1</b>, CVE-2026-31831, Jul 2026
+  Unauthenticated Path Traversal
+
+<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16335">#16335</a>  <b>SiYuan ≤ v3.6.1</b>, CVE-2026-33476, Jun 2026
+  Unauthenticated Path Traversal
+
+<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16346">#16346</a>  <b>changedetection.io ≤ 0.52.9</b>, CVE-2026-25527, Jun 2026
+  Unauthenticated Path Traversal
+
+<a href="https://github.com/projectdiscovery/nuclei-templates/pull/16333">#16333</a>  <b>Milvus</b>, CVE-2026-26190, Jun 2026
+  Unauthenticated Metrics Port API Access
+</pre>
+
+</details>
+
+<details>
+<summary><code>sigma</code> 300 rules by category</summary>
+
+<pre>
+█ = 2 rules. By status: 254 experimental, 46 test, none stable.
+
+initial access        ████████████████████████████ 56
+execution             █████████████████████▌ 43
+credential access     █████████████████▌ 35
+impact                ████████████████▌ 33
+collection            ███████████▌ 23
+stealth               ██████████▌ 21
+persistence           ██████▌ 13
+privilege escalation  ██████▌ 13
+command and control   ██████ 12
+resource development  █████ 10
+code review           ████▌ 9
+defense impairment    ████ 8
+exfiltration          ████ 8
+lateral movement      ████ 8
+discovery             ███▌ 7
+reconnaissance        ▌ 1
+</pre>
+
+</details>
+
+<details>
+<summary><code>projects</code> 6 public repositories, 2 live demos</summary>
+
+<pre>
+<a href="https://github.com/WRG-11/mcp-objauthz-lab">mcp-objauthz-lab</a> ........ Vulnerable MCP server lab with Semgrep rules
+<a href="https://github.com/WRG-11/wrg-sigma-rules">wrg-sigma-rules</a> ......... The Sigma corpus above
+<a href="https://github.com/WRG-11/devguard-scan">devguard-scan</a> ........... Secret scanner for browser and CI, <a href="https://wrg-11.github.io/devguard-scan/">demo</a>
+<a href="https://github.com/WRG-11/ai-security-toolkit">ai-security-toolkit</a> ..... AI/LLM security tools, labs, writeups, <a href="https://wrg-11-prompt-injection-detector.static.hf.space">demo</a>
+<a href="https://github.com/WRG-11/osint-trust-envelope">osint-trust-envelope</a> .... Confidence labels for OSINT results
+<a href="https://github.com/WRG-11/desktop-automation-mcp">desktop-automation-mcp</a> .. MCP server limited to approved windows
+</pre>
+
+</details>
+
+Contact: winstonrgsocial@gmail.com

@@ -1,0 +1,55 @@
+{
+  "about": "Hand-written half of the profile. Everything measurable comes from GitHub and is stored in snapshot.json. Repositories in 'watch' are checked every night for published advisories that credit WRG-11; add a repository here only after its first advisory is public.",
+  "watch": {
+    "Agenta-AI/agenta": "Agenta",
+    "openathleteorg/openathlete": "OpenAthlete",
+    "OneUptime/oneuptime": "OneUptime",
+    "Jexactyl/Jexactyl": "Jexactyl",
+    "pelican-dev/panel": "Pelican"
+  },
+  "advisories": {
+    "GHSA-rvr2-7mqv-j3g9": {
+      "line": "Viewers could read stored LLM provider keys",
+      "text": "The read-only Viewer role could read the stored LLM provider API keys in plaintext. When I reported it, the sibling API-key permission started at Developer."
+    },
+    "GHSA-9g8m-3434-chjh": {
+      "line": "Garmin webhook accepted unsigned requests",
+      "text": "The Garmin webhook took unsigned bodies, though the Polar and Suunto webhooks in the same module verify theirs. Anyone who knew a user's Garmin ID could revoke the link or write activities into their calendar.",
+      "fixed": "after 1.12.1"
+    },
+    "GHSA-wc96-jm46-37hh": {
+      "line": "Resend-code route skipped the ownership check",
+      "text": "The incoming-call resend-code route skipped the ownership check its SMS and call siblings enforce. Same class as CVE-2026-30959, on a channel that fix did not cover."
+    },
+    "GHSA-9xwv-p7r5-5h5p": {
+      "line": "Free orders could renew another user's server",
+      "text": "The free-billing order endpoint took a server ID with no ownership check, though the paid flow had one. With billing enabled, any logged-in user could renew or unsuspend another tenant's server."
+    },
+    "GHSA-43h8-3896-wqv5": {
+      "line": "6 of 14 mount endpoints ignored the key scope",
+      "text": "6 of the 14 mount endpoints in the Application API skipped the ACL check the other 8 enforce, so an API key scoped mounts: none could still call them."
+    },
+    "GHSA-4wxv-r46p-w2f9": {
+      "line": "Bulk suspend ran without a permission check",
+      "text": "The admin panel's Suspend all and Unsuspend all actions ran with no permission check, while a column in the same component was gated. Any admin who could open a user's page could suspend or unsuspend every server of that user."
+    }
+  },
+  "vendor_credits": [
+    {
+      "id": "SEC-2026-01",
+      "url": "https://usezn.com/security/",
+      "name": "zn",
+      "severity": "High",
+      "published": "2026-09",
+      "text": "Control-plane endpoints checked the tenant key but not its role, so non-admin keys could alter policy or consensus state. Credited on the vendor's Security Hall of Fame."
+    }
+  ],
+  "projects": {
+    "mcp-objauthz-lab": {"line": "Vulnerable MCP server lab with Semgrep rules"},
+    "wrg-sigma-rules": {"line": "The Sigma corpus above"},
+    "devguard-scan": {"line": "Secret scanner for browser and CI", "demo": "https://wrg-11.github.io/devguard-scan/"},
+    "ai-security-toolkit": {"line": "AI/LLM security tools, labs, writeups", "demo": "https://wrg-11-prompt-injection-detector.static.hf.space"},
+    "osint-trust-envelope": {"line": "Confidence labels for OSINT results"},
+    "desktop-automation-mcp": {"line": "MCP server limited to approved windows"}
+  }
+}
