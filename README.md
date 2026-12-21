@@ -11,7 +11,7 @@ authorization bugs              - <b>Contact</b> -------------------------------
 AI/LLM security                 Email ................... <a href="mailto:winstonrgsocial@gmail.com">winstonrgsocial@gmail.com</a>
 detection rules                 Vulnerability reports ... Privately, on each project repo
                                 - <b>Track record</b> ---------------------------------------------
-                                Published advisories .... 5 (1 with a CVE)
+                                Published advisories .... 6 (1 with a CVE)
                                 Vendor acknowledgements . 1
                                 Nuclei templates merged . 4
                                 Open-source projects .... 6
@@ -23,6 +23,11 @@ The unguarded sibling ... An endpoint, flow or action that skips the check its n
                           enforces. Each advisory below names the guarded neighbor.
 
 - <b>Published advisories</b> ---------------------------------------------------------------------
+<a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">GHSA-rvr2-7mqv-j3g9</a> ..... <b>Agenta</b>: the read-only Viewer role could read the stored LLM
+                          provider API keys in plaintext, though the sibling API-key
+                          permission is held back for Developer and above.
+                          CWE-200, Medium, fixed in 0.133.3, Dec 2026
+
 <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">GHSA-9g8m-3434-chjh</a> ..... <b>OpenAthlete</b>: the Garmin webhook took unsigned bodies, though the
                           Polar and Suunto webhooks in the same module verify theirs.
                           Anyone who knew a user&#x27;s Garmin ID could revoke the link or
