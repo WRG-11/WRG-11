@@ -334,14 +334,14 @@ def records(profile: dict, snap: dict) -> str:
     for r in snap["advisories"]:
         w = words(r, profile)
         cve = f"<br>[{r['cve']}](https://www.cve.org/CVERecord?id={r['cve']})" if r["cve"] else ""
-        out.append(f"| {month(r['published'])} | **{cell(w['name'])}**: {cell(w['text'])}<br>[{r['id']}]({r['url']}){cve} "
+        out.append(f"| {month(r['published'])} | {cell(w['name'])}: {cell(w['text'])}<br>[{r['id']}]({r['url']}){cve} "
                    f"| {', '.join(r['cwe'])} | {w['severity']} | {cell(w['fixed'])} |")
     out += ["", f"## Merged detection templates ({len(snap['templates'])})", "", "| Merged | Template | Pull request |", "|---|---|---|"]
     for t in snap["templates"]:
         out.append(f"| {month(t['merged'])} | {cell(t['title'].replace('<=', '≤'))} | [nuclei-templates #{t['number']}]({t['url']}) |")
     out += ["", f"## Vendor credits ({len(profile['vendor_credits'])})", "", "| Published | Finding | Severity | Record |", "|---|---|---|---|"]
     for c in profile["vendor_credits"]:
-        out.append(f"| {month(c['published'])} | **{cell(c['name'])}**: {cell(c['text'])} | {c['severity']} | [{c['id']}]({c['url']}) |")
+        out.append(f"| {month(c['published'])} | {cell(c['name'])}: {cell(c['text'])} | {c['severity']} | [{c['id']}]({c['url']}) |")
     return "\n".join(out) + "\n"
 
 
