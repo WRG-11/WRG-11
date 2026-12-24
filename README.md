@@ -9,7 +9,7 @@
 
 - <b>Track record</b> -------------------------------------------------------
 Advisories ...... 6 published, 1 with a CVE
-Sigma rules ..... 300 in 16 categories
+Sigma rules ..... 294 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
@@ -94,25 +94,25 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 </details>
 
 <details>
-<summary><code>sigma</code> 300 rules by category</summary>
+<summary><code>sigma</code> 294 rules by category</summary>
 
 <pre>
-█ = 2 rules. By status: 254 experimental, 46 test, none stable.
+█ = 2 rules. By status: 253 experimental, 41 test, none stable.
 
-initial access        ████████████████████████████ 56
-execution             █████████████████████▌ 43
-credential access     █████████████████▌ 35
+initial access        ███████████████████████████ 54
+execution             █████████████████████ 42
+credential access     █████████████████ 34
 impact                ████████████████▌ 33
-collection            ███████████▌ 23
-stealth               ██████████▌ 21
+collection            ███████████ 22
+stealth               ██████████ 20
+command and control   ███████ 14
 persistence           ██████▌ 13
 privilege escalation  ██████▌ 13
-command and control   ██████ 12
-resource development  █████ 10
 code review           ████▌ 9
 defense impairment    ████ 8
 exfiltration          ████ 8
 lateral movement      ████ 8
+resource development  ████ 8
 discovery             ███▌ 7
 reconnaissance        ▌ 1
 </pre>
