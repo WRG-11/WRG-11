@@ -115,24 +115,24 @@
   "sigma": {
     "categories": {
       "code_review": 9,
-      "collection": 22,
-      "command_and_control": 14,
-      "credential_access": 34,
+      "collection": 24,
+      "command_and_control": 29,
+      "credential_access": 35,
       "defense_impairment": 8,
       "discovery": 7,
-      "execution": 42,
-      "exfiltration": 8,
-      "impact": 33,
-      "initial_access": 54,
+      "execution": 51,
+      "exfiltration": 11,
+      "impact": 35,
+      "initial_access": 66,
       "lateral_movement": 8,
-      "persistence": 13,
+      "persistence": 22,
       "privilege_escalation": 13,
-      "reconnaissance": 1,
+      "reconnaissance": 2,
       "resource_development": 8,
-      "stealth": 20
+      "stealth": 26
     },
     "status": {
-      "experimental": 253,
+      "experimental": 313,
       "test": 41
     }
   },
