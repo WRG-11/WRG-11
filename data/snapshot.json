@@ -115,32 +115,32 @@
   "sigma": {
     "categories": {
       "code_review": 9,
-      "collection": 24,
-      "command_and_control": 29,
-      "credential_access": 35,
-      "defense_impairment": 8,
-      "discovery": 7,
-      "execution": 51,
-      "exfiltration": 11,
-      "impact": 35,
+      "collection": 26,
+      "command_and_control": 31,
+      "credential_access": 38,
+      "defense_impairment": 13,
+      "discovery": 8,
+      "execution": 54,
+      "exfiltration": 12,
+      "impact": 55,
       "initial_access": 66,
       "lateral_movement": 8,
-      "persistence": 22,
-      "privilege_escalation": 13,
+      "persistence": 28,
+      "privilege_escalation": 15,
       "reconnaissance": 2,
       "resource_development": 8,
-      "stealth": 26
+      "stealth": 31
     },
     "status": {
-      "experimental": 313,
-      "test": 41
+      "experimental": 360,
+      "test": 44
     }
   },
   "projects": [
     {
       "name": "ai-security-toolkit",
       "url": "https://github.com/WRG-11/ai-security-toolkit",
-      "description": "Offensive & defensive AI/LLM security tools, labs, CTF writeups, and research. Zero-dependency Python toolkit."
+      "description": "Prompt injection detector, LLM vulnerability scanner and LLM firewall in standard-library Python, with two vulnerable labs and CTF solver code."
     },
     {
       "name": "desktop-automation-mcp",
@@ -160,7 +160,7 @@
     {
       "name": "osint-trust-envelope",
       "url": "https://github.com/WRG-11/osint-trust-envelope",
-      "description": "Per-source epistemic ceilings for OSINT results: wrap any lookup in an honest trust envelope (verified/inferred/heuristic/unverified). Zero-dependency Python."
+      "description": "Python library that limits how confident an OSINT result may look, by source type. Zero dependencies, no network calls."
     },
     {
       "name": "wrg-sigma-rules",

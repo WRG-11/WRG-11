@@ -9,7 +9,7 @@
 
 - <b>Track record</b> -------------------------------------------------------
 Advisories ...... 6 published, 1 with a CVE
-Sigma rules ..... 354 in 16 categories
+Sigma rules ..... 404 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
@@ -94,26 +94,26 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 </details>
 
 <details>
-<summary><code>sigma</code> 354 rules by category</summary>
+<summary><code>sigma</code> 404 rules by category</summary>
 
 <pre>
-█ = 2 rules. By status: 313 experimental, 41 test, none stable.
+█ = 2 rules. By status: 360 experimental, 44 test, none stable.
 
 initial access        █████████████████████████████████ 66
-execution             █████████████████████████▌ 51
-credential access     █████████████████▌ 35
-impact                █████████████████▌ 35
-command and control   ██████████████▌ 29
-stealth               █████████████ 26
-collection            ████████████ 24
-persistence           ███████████ 22
-privilege escalation  ██████▌ 13
-exfiltration          █████▌ 11
+impact                ███████████████████████████▌ 55
+execution             ███████████████████████████ 54
+credential access     ███████████████████ 38
+command and control   ███████████████▌ 31
+stealth               ███████████████▌ 31
+persistence           ██████████████ 28
+collection            █████████████ 26
+privilege escalation  ███████▌ 15
+defense impairment    ██████▌ 13
+exfiltration          ██████ 12
 code review           ████▌ 9
-defense impairment    ████ 8
+discovery             ████ 8
 lateral movement      ████ 8
 resource development  ████ 8
-discovery             ███▌ 7
 reconnaissance        █ 2
 </pre>
 
