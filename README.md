@@ -9,7 +9,7 @@
 
 - <b>Track record</b> -------------------------------------------------------
 Advisories ...... 6 published, 1 with a CVE
-Sigma rules ..... 404 in 16 categories
+Sigma rules ..... 414 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
@@ -94,25 +94,25 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 </details>
 
 <details>
-<summary><code>sigma</code> 404 rules by category</summary>
+<summary><code>sigma</code> 414 rules by category</summary>
 
 <pre>
-█ = 2 rules. By status: 360 experimental, 44 test, none stable.
+█ = 2 rules. By status: 376 experimental, 38 test, none stable.
 
 initial access        █████████████████████████████████ 66
+execution             ███████████████████████████▌ 55
 impact                ███████████████████████████▌ 55
-execution             ███████████████████████████ 54
-credential access     ███████████████████ 38
+credential access     ████████████████████ 40
 command and control   ███████████████▌ 31
 stealth               ███████████████▌ 31
-persistence           ██████████████ 28
+persistence           ██████████████▌ 29
 collection            █████████████ 26
-privilege escalation  ███████▌ 15
-defense impairment    ██████▌ 13
-exfiltration          ██████ 12
+privilege escalation  ████████▌ 17
+defense impairment    ███████ 14
+exfiltration          ██████▌ 13
 code review           ████▌ 9
-discovery             ████ 8
-lateral movement      ████ 8
+discovery             ████▌ 9
+lateral movement      ████▌ 9
 resource development  ████ 8
 reconnaissance        █ 2
 </pre>

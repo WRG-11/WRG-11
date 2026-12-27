@@ -117,23 +117,23 @@
       "code_review": 9,
       "collection": 26,
       "command_and_control": 31,
-      "credential_access": 38,
-      "defense_impairment": 13,
-      "discovery": 8,
-      "execution": 54,
-      "exfiltration": 12,
+      "credential_access": 40,
+      "defense_impairment": 14,
+      "discovery": 9,
+      "execution": 55,
+      "exfiltration": 13,
       "impact": 55,
       "initial_access": 66,
-      "lateral_movement": 8,
-      "persistence": 28,
-      "privilege_escalation": 15,
+      "lateral_movement": 9,
+      "persistence": 29,
+      "privilege_escalation": 17,
       "reconnaissance": 2,
       "resource_development": 8,
       "stealth": 31
     },
     "status": {
-      "experimental": 360,
-      "test": 44
+      "experimental": 376,
+      "test": 38
     }
   },
   "projects": [
