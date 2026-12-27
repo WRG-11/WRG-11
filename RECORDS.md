@@ -2,10 +2,11 @@
 
 Every published advisory, merged detection template and vendor credit. Reports still in coordinated disclosure are not listed or counted.
 
-## Published advisories (6)
+## Published advisories (7)
 
 | Published | Finding | Weakness | Severity | Fix |
 |---|---|---|---|---|
+| Dec 2026 | Freefall: The Windows deny list missed variants of commands it already denied, such as iex(...) and powershell -ec. When the safety gate fell back to its offline check, those lines could run in a focused terminal with no confirmation.<br>[GHSA-qcrv-qggf-c95c](https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c) | CWE-184 | Low | fixed in 0.3.0 |
 | Dec 2026 | Agenta: The read-only Viewer role could read the stored LLM provider API keys in plaintext. When I reported it, the sibling API-key permission started at Developer.<br>[GHSA-rvr2-7mqv-j3g9](https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9) | CWE-200, CWE-269 | Medium 6.5 | fixed in 0.133.3 |
 | Dec 2026 | OpenAthlete: The Garmin webhook took unsigned bodies, though the Polar and Suunto webhooks in the same module verify theirs. Anyone who knew a user's Garmin ID could revoke the link or write activities into their calendar.<br>[GHSA-9g8m-3434-chjh](https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh) | CWE-306 | Medium 4.8 | fixed after 1.12.1 |
 | Aug 2026 | OneUptime: The incoming-call resend-code route skipped the ownership check its SMS and call siblings enforce. Same class as CVE-2026-30959, on a channel that fix did not cover.<br>[GHSA-wc96-jm46-37hh](https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh) | CWE-862 | Low 3.1 | fixed in 12.0.0 |

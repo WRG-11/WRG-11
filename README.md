@@ -8,18 +8,18 @@
 <b>WW      WW  RR    RR    GGGGGG</b>   Reports .... Private, coordinated
 
 - <b>Track record</b> -------------------------------------------------------
-Advisories ...... 6 published, 1 with a CVE
+Advisories ...... 7 published, 1 with a CVE
 Sigma rules ..... 414 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
 - <b>Latest advisories</b> --------------------------------------------------
+Dec 2026  <a href="https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c">Freefall</a>     Windows deny list missed command variants
 Dec 2026  <a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">Agenta</a>       Viewers could read stored LLM provider keys
 Dec 2026  <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">OpenAthlete</a>  Garmin webhook accepted unsigned requests
 Aug 2026  <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">OneUptime</a>    Resend-code route skipped the ownership check
 Jul 2026  <a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">Jexactyl</a>     Free orders could renew another user&#x27;s server
 Jul 2026  <a href="https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5">Pelican</a>      6 of 14 mount endpoints ignored the key scope
-Jul 2026  <a href="https://github.com/pelican/panel/security/advisories/GHSA-4wxv-r46p-w2f9">Pelican</a>      Bulk suspend ran without a permission check
 
 Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" alt="" height="14"></a>
 </pre>
@@ -28,6 +28,13 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 <summary><code>advisories</code> what was wrong, and what fixed it</summary>
 
 <pre>
+<a href="https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c">GHSA-qcrv-qggf-c95c</a>  <b>Freefall</b>, Low
+  The Windows deny list missed variants of commands it already denied,
+  such as iex(...) and powershell -ec. When the safety gate fell back
+  to its offline check, those lines could run in a focused terminal
+  with no confirmation.
+  CWE-184, fixed in 0.3.0
+
 <a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">GHSA-rvr2-7mqv-j3g9</a>  <b>Agenta</b>, Medium 6.5
   The read-only Viewer role could read the stored LLM provider API
   keys in plaintext. When I reported it, the sibling API-key
@@ -57,13 +64,6 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
   6 of the 14 mount endpoints in the Application API skipped the ACL
   check the other 8 enforce, so an API key scoped mounts: none could
   still call them.
-  CWE-862, fixed in 1.0.0-beta35
-
-<a href="https://github.com/pelican/panel/security/advisories/GHSA-4wxv-r46p-w2f9">GHSA-4wxv-r46p-w2f9</a>  <b>Pelican</b>, Medium 5.5
-  The admin panel&#x27;s Suspend all and Unsuspend all actions ran with no
-  permission check, while a column in the same component was gated.
-  Any admin who could open a user&#x27;s page could suspend or unsuspend
-  every server of that user.
   CWE-862, fixed in 1.0.0-beta35
 
 <a href="https://usezn.com/security/">SEC-2026-01</a>  <b>zn</b>, High, Sep 2026

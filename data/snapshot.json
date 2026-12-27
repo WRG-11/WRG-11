@@ -1,6 +1,20 @@
 {
   "advisories": [
     {
+      "id": "GHSA-qcrv-qggf-c95c",
+      "repo": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c",
+      "summary": "Windows deny list misses variants of commands it already denies",
+      "published": "2026-12-26T20:36:49Z",
+      "severity": "Low",
+      "score": null,
+      "cwe": [
+        "CWE-184"
+      ],
+      "cve": null,
+      "patched": "0.3.0"
+    },
+    {
       "id": "GHSA-rvr2-7mqv-j3g9",
       "repo": "Agenta-AI/agenta",
       "url": "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9",

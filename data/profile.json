@@ -1,6 +1,7 @@
 {
   "about": "Hand-written half of the profile. Everything measurable comes from GitHub and is stored in snapshot.json. Repositories in 'watch' are checked every night for published advisories that credit WRG-11; add a repository here only after its first advisory is public.",
   "watch": {
+    "walidboulanouar/freefall": "Freefall",
     "Agenta-AI/agenta": "Agenta",
     "openathleteorg/openathlete": "OpenAthlete",
     "OneUptime/oneuptime": "OneUptime",
@@ -8,6 +9,10 @@
     "pelican-dev/panel": "Pelican"
   },
   "advisories": {
+    "GHSA-qcrv-qggf-c95c": {
+      "line": "Windows deny list missed command variants",
+      "text": "The Windows deny list missed variants of commands it already denied, such as iex(...) and powershell -ec. When the safety gate fell back to its offline check, those lines could run in a focused terminal with no confirmation."
+    },
     "GHSA-rvr2-7mqv-j3g9": {
       "line": "Viewers could read stored LLM provider keys",
       "text": "The read-only Viewer role could read the stored LLM provider API keys in plaintext. When I reported it, the sibling API-key permission started at Developer."
