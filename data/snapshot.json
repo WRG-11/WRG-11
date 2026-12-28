@@ -131,7 +131,7 @@
       "code_review": 9,
       "collection": 26,
       "command_and_control": 31,
-      "credential_access": 40,
+      "credential_access": 41,
       "defense_impairment": 14,
       "discovery": 9,
       "execution": 55,
@@ -146,7 +146,7 @@
       "stealth": 31
     },
     "status": {
-      "experimental": 376,
+      "experimental": 377,
       "test": 38
     }
   },
