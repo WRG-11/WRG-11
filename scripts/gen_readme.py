@@ -232,6 +232,16 @@ def words(r: dict, profile: dict) -> dict:
             "fixed": fixed, "severity": r["severity"] + (f" {r['score']}" if r["score"] else "")}
 
 
+def cve_link(cve: str) -> str:
+    return f"https://www.cve.org/CVERecord?id={cve}"
+
+
+def cve_credits(profile: dict, snap: dict) -> list:
+    """CVE records that name WRG-11, minus any that a published advisory already carries."""
+    listed = {r["cve"] for r in snap["advisories"]}
+    return [c for c in profile["cve_credits"] if c["id"] not in listed]
+
+
 def template_parts(title: str) -> tuple:
     """(product, CVE, weakness) from 'CVE-X (Product <= 1.0 - Weakness)', else the raw title."""
     m = re.fullmatch(r"(CVE-[\d-]+) \((.+?) - (.+)\)", title)
@@ -244,11 +254,13 @@ LOGO = ("WW      WW  RRRRRR      GGGGGG", "WW      WW  RR    RR  GG      ", "WW 
 
 def front_panel(profile: dict, snap: dict, shown: list) -> list:
     adv, cats, credits = snap["advisories"], snap["sigma"]["categories"], profile["vendor_credits"]
+    extra = cve_credits(profile, snap)
     side = [rule(USER, 37), dotted("Role", "Solo security researcher", 13), dotted("Focus", "Missing authorization", 13),
             dotted("Detection", "Sigma, Semgrep, Nuclei", 13), dotted("Reports", "Private, coordinated", 13)]
     out = [f"{bold(a)}   {b}" for a, b in zip(LOGO, side)]
     out += ["", rule("Track record"),
             dotted("Advisories", f"{len(adv)} published, {sum(bool(r['cve']) for r in adv)} with a CVE"),
+            *[dotted("CVE credit", f"{len(extra)} more, " + link(cve_link(c["id"]), f"{c['name']} {c['id']}")) for c in extra[:1]],
             dotted("Sigma rules", f"{sum(cats.values())} in {len(cats)} categories"),
             dotted("Nuclei", f"{plural(len(snap['templates']), 'template')} merged upstream"),
             dotted("Vendor credit", f"{len(credits)}, " + link(credits[0]["url"], f"{credits[0]['name']} {credits[0]['id']}")),
@@ -261,13 +273,13 @@ def front_panel(profile: dict, snap: dict, shown: list) -> list:
     return out + ["", dotted("Full list", f'<a href="RECORDS.md">RECORDS.md {cursor}</a>')]
 
 
-def advisory_lines(profile: dict, shown: list) -> list:
+def advisory_lines(profile: dict, snap: dict, shown: list) -> list:
     out: list = []
     for r, w in shown:
         cve = [link(f"https://www.cve.org/CVERecord?id={r['cve']}", r["cve"])] if r["cve"] else []
         out += [f"{link(r['url'], r['id'])}  {bold(w['name'])}, {esc(w['severity'])}", *paragraph(w["text"]),
                 "  " + ", ".join([*map(esc, r["cwe"]), *cve, esc(w["fixed"])]), ""]
-    for c in profile["vendor_credits"]:
+    for c in [{**c, "url": cve_link(c["id"])} for c in cve_credits(profile, snap)] + profile["vendor_credits"]:
         out += [f"{link(c['url'], c['id'])}  {bold(c['name'])}, {esc(c['severity'])}, {month(c['published'])}", *paragraph(c["text"]), ""]
     return out
 
@@ -315,7 +327,7 @@ def readme(profile: dict, snap: dict) -> str:
     return "\n\n".join([
         f"# WinstonRedGuard ({USER})",
         panel(front_panel(profile, snap, shown)),
-        fold("advisories", "what was wrong, and what fixed it", advisory_lines(profile, shown)),
+        fold("advisories", "what was wrong, and what fixed it", advisory_lines(profile, snap, shown)),
         fold("templates", f"{len(snap['templates'])} merged into {TEMPLATES}", template_lines(snap["templates"])),
         fold("sigma", f"{sum(snap['sigma']['categories'].values())} rules by category", sigma_lines(snap["sigma"])),
         fold("projects", f"{len(snap['projects'])} public repositories, {plural(demos, 'live demo')}", project_lines(profile, snap["projects"])),
@@ -327,7 +339,7 @@ def cell(s) -> str:
 
 
 def records(profile: dict, snap: dict) -> str:
-    out = ["# Records", "", "Every published advisory, merged detection template and vendor credit. "
+    out = ["# Records", "", "Every published advisory, merged detection template, CVE credit and vendor credit. "
            "Reports still in coordinated disclosure are not listed or counted.", "",
            f"## Published advisories ({len(snap['advisories'])})", "",
            "| Published | Finding | Weakness | Severity | Fix |", "|---|---|---|---|---|"]
@@ -339,6 +351,11 @@ def records(profile: dict, snap: dict) -> str:
     out += ["", f"## Merged detection templates ({len(snap['templates'])})", "", "| Merged | Template | Pull request |", "|---|---|---|"]
     for t in snap["templates"]:
         out.append(f"| {month(t['merged'])} | {cell(t['title'].replace('<=', '≤'))} | [nuclei-templates #{t['number']}]({t['url']}) |")
+    extra = cve_credits(profile, snap)
+    if extra:
+        out += ["", f"## CVE credits ({len(extra)})", "", "| Published | Finding | Severity | Record |", "|---|---|---|---|"]
+    for c in extra:
+        out.append(f"| {month(c['published'])} | {cell(c['name'])}: {cell(c['text'])} | {c['severity']} | [{c['id']}]({cve_link(c['id'])}) |")
     out += ["", f"## Vendor credits ({len(profile['vendor_credits'])})", "", "| Published | Finding | Severity | Record |", "|---|---|---|---|"]
     for c in profile["vendor_credits"]:
         out.append(f"| {month(c['published'])} | {cell(c['name'])}: {cell(c['text'])} | {c['severity']} | [{c['id']}]({c['url']}) |")

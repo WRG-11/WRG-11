@@ -1,6 +1,20 @@
 {
   "advisories": [
     {
+      "id": "GHSA-228h-xmq3-j7h4",
+      "repo": "openathleteorg/openathlete",
+      "url": "https://github.com/openathleteorg/openathlete/security/advisories/GHSA-228h-xmq3-j7h4",
+      "summary": "Calendar socket: `subscribe` joins any athlete's room without an access check",
+      "published": "2026-12-29T11:51:27Z",
+      "severity": "Medium",
+      "score": 4.3,
+      "cwe": [
+        "CWE-639"
+      ],
+      "cve": null,
+      "patched": "1.17.0"
+    },
+    {
       "id": "GHSA-qcjm-jfg5-8847",
       "repo": "mpkasp/django-bom",
       "url": "https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847",
@@ -150,10 +164,10 @@
       "credential_access": 41,
       "defense_impairment": 14,
       "discovery": 9,
-      "execution": 55,
+      "execution": 56,
       "exfiltration": 13,
       "impact": 55,
-      "initial_access": 66,
+      "initial_access": 71,
       "lateral_movement": 9,
       "persistence": 29,
       "privilege_escalation": 17,
@@ -162,7 +176,7 @@
       "stealth": 31
     },
     "status": {
-      "experimental": 377,
+      "experimental": 383,
       "test": 38
     }
   },

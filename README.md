@@ -8,18 +8,19 @@
 <b>WW      WW  RR    RR    GGGGGG</b>   Reports .... Private, coordinated
 
 - <b>Track record</b> -------------------------------------------------------
-Advisories ...... 8 published, 1 with a CVE
-Sigma rules ..... 415 in 16 categories
+Advisories ...... 9 published, 1 with a CVE
+CVE credit ...... 1 more, <a href="https://www.cve.org/CVERecord?id=CVE-2026-92815">changedetection.io CVE-2026-92815</a>
+Sigma rules ..... 421 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
 - <b>Latest advisories</b> --------------------------------------------------
+Dec 2026  <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-228h-xmq3-j7h4">OpenAthlete</a>  Calendar socket showed other athletes&#x27; updates
 Dec 2026  <a href="https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847">Django BOM</a>   Users could edit another organization&#x27;s parts
 Dec 2026  <a href="https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c">Freefall</a>     Windows deny list missed command variants
 Dec 2026  <a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">Agenta</a>       Viewers could read stored LLM provider keys
 Dec 2026  <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">OpenAthlete</a>  Garmin webhook accepted unsigned requests
 Aug 2026  <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">OneUptime</a>    Resend-code route skipped the ownership check
-Jul 2026  <a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">Jexactyl</a>     Free orders could renew another user&#x27;s server
 
 Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" alt="" height="14"></a>
 </pre>
@@ -28,6 +29,13 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 <summary><code>advisories</code> what was wrong, and what fixed it</summary>
 
 <pre>
+<a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-228h-xmq3-j7h4">GHSA-228h-xmq3-j7h4</a>  <b>OpenAthlete</b>, Medium 4.3
+  The live calendar socket let any signed-in account join another
+  athlete&#x27;s room without checking access. It could then receive that
+  athlete&#x27;s calendar events, such as training load results. Nothing
+  could be changed. Ugur Celik (ucsurf) reported it independently.
+  CWE-639, fixed in 1.17.0
+
 <a href="https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847">GHSA-qcjm-jfg5-8847</a>  <b>Django BOM</b>, High 8.8
   Many views checked the user&#x27;s role in their own organization but
   loaded the record by its ID without checking which organization
@@ -62,11 +70,11 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
   channel that fix did not cover.
   CWE-862, fixed in 12.0.0
 
-<a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">GHSA-9xwv-p7r5-5h5p</a>  <b>Jexactyl</b>, Medium 5.4
-  The free-billing order endpoint took a server ID with no ownership
-  check, though the paid flow had one. With billing enabled, any
-  logged-in user could renew or unsuspend another tenant&#x27;s server.
-  CWE-639, <a href="https://www.cve.org/CVERecord?id=CVE-2026-107854">CVE-2026-107854</a>, fixed in 4.0.5
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-92815">CVE-2026-92815</a>  <b>changedetection.io</b>, High 7.5, Sep 2026
+  The Goto URL browser step was not checked against internal
+  addresses, so a watch could open them in the server&#x27;s browser and
+  save the response. Versions before 0.60.1 are affected. Credited as
+  a finder together with George Chen.
 
 <a href="https://usezn.com/security/">SEC-2026-01</a>  <b>zn</b>, High, Sep 2026
   Control-plane endpoints checked the tenant key but not its role, so
@@ -96,13 +104,13 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 </details>
 
 <details>
-<summary><code>sigma</code> 415 rules by category</summary>
+<summary><code>sigma</code> 421 rules by category</summary>
 
 <pre>
-█ = 2 rules. By status: 377 experimental, 38 test, none stable.
+█ = 2 rules. By status: 383 experimental, 38 test, none stable.
 
-initial access        █████████████████████████████████ 66
-execution             ███████████████████████████▌ 55
+initial access        ███████████████████████████████████▌ 71
+execution             ████████████████████████████ 56
 impact                ███████████████████████████▌ 55
 credential access     ████████████████████▌ 41
 command and control   ███████████████▌ 31

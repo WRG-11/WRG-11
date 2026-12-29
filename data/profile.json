@@ -10,6 +10,10 @@
     "pelican-dev/panel": "Pelican"
   },
   "advisories": {
+    "GHSA-228h-xmq3-j7h4": {
+      "line": "Calendar socket showed other athletes' updates",
+      "text": "The live calendar socket let any signed-in account join another athlete's room without checking access. It could then receive that athlete's calendar events, such as training load results. Nothing could be changed. Ugur Celik (ucsurf) reported it independently."
+    },
     "GHSA-qcjm-jfg5-8847": {
       "line": "Users could edit another organization's parts",
       "text": "Many views checked the user's role in their own organization but loaded the record by its ID without checking which organization owned it. A signed-in user could read bills of materials and edit or delete parts that belonged to another organization. Where sign-up was open, anyone could do this."
@@ -44,6 +48,15 @@
       "text": "The admin panel's Suspend all and Unsuspend all actions ran with no permission check, while a column in the same component was gated. Any admin who could open a user's page could suspend or unsuspend every server of that user."
     }
   },
+  "cve_credits": [
+    {
+      "id": "CVE-2026-92815",
+      "name": "changedetection.io",
+      "severity": "High 7.5",
+      "published": "2026-09",
+      "text": "The Goto URL browser step was not checked against internal addresses, so a watch could open them in the server's browser and save the response. Versions before 0.60.1 are affected. Credited as a finder together with George Chen."
+    }
+  ],
   "vendor_credits": [
     {
       "id": "SEC-2026-01",

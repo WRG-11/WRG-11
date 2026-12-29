@@ -1,11 +1,12 @@
 # Records
 
-Every published advisory, merged detection template and vendor credit. Reports still in coordinated disclosure are not listed or counted.
+Every published advisory, merged detection template, CVE credit and vendor credit. Reports still in coordinated disclosure are not listed or counted.
 
-## Published advisories (8)
+## Published advisories (9)
 
 | Published | Finding | Weakness | Severity | Fix |
 |---|---|---|---|---|
+| Dec 2026 | OpenAthlete: The live calendar socket let any signed-in account join another athlete's room without checking access. It could then receive that athlete's calendar events, such as training load results. Nothing could be changed. Ugur Celik (ucsurf) reported it independently.<br>[GHSA-228h-xmq3-j7h4](https://github.com/openathleteorg/openathlete/security/advisories/GHSA-228h-xmq3-j7h4) | CWE-639 | Medium 4.3 | fixed in 1.17.0 |
 | Dec 2026 | Django BOM: Many views checked the user's role in their own organization but loaded the record by its ID without checking which organization owned it. A signed-in user could read bills of materials and edit or delete parts that belonged to another organization. Where sign-up was open, anyone could do this.<br>[GHSA-qcjm-jfg5-8847](https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847) | CWE-352, CWE-639, CWE-862 | High 8.8 | fixed in 1.391 |
 | Dec 2026 | Freefall: The Windows deny list missed variants of commands it already denied, such as iex(...) and powershell -ec. When the safety gate fell back to its offline check, those lines could run in a focused terminal with no confirmation.<br>[GHSA-qcrv-qggf-c95c](https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c) | CWE-184 | Low | fixed in 0.3.0 |
 | Dec 2026 | Agenta: The read-only Viewer role could read the stored LLM provider API keys in plaintext. When I reported it, the sibling API-key permission started at Developer.<br>[GHSA-rvr2-7mqv-j3g9](https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9) | CWE-200, CWE-269 | Medium 6.5 | fixed in 0.133.3 |
@@ -23,6 +24,12 @@ Every published advisory, merged detection template and vendor credit. Reports s
 | Jun 2026 | CVE-2026-33476 (SiYuan ≤ v3.6.1 - Unauthenticated Path Traversal) | [nuclei-templates #16335](https://github.com/projectdiscovery/nuclei-templates/pull/16335) |
 | Jun 2026 | CVE-2026-25527 (changedetection.io ≤ 0.52.9 - Unauthenticated Path Traversal) | [nuclei-templates #16346](https://github.com/projectdiscovery/nuclei-templates/pull/16346) |
 | Jun 2026 | CVE-2026-26190 (Milvus - Unauthenticated Metrics Port API Access) | [nuclei-templates #16333](https://github.com/projectdiscovery/nuclei-templates/pull/16333) |
+
+## CVE credits (1)
+
+| Published | Finding | Severity | Record |
+|---|---|---|---|
+| Sep 2026 | changedetection.io: The Goto URL browser step was not checked against internal addresses, so a watch could open them in the server's browser and save the response. Versions before 0.60.1 are affected. Credited as a finder together with George Chen. | High 7.5 | [CVE-2026-92815](https://www.cve.org/CVERecord?id=CVE-2026-92815) |
 
 ## Vendor credits (1)
 

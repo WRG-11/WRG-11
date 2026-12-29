@@ -254,5 +254,30 @@ class Http(unittest.TestCase):
         self.assertEqual(self.call([404]), (g.Contradiction, ["Bearer t"]))
 
 
+class CveCredit(unittest.TestCase):
+    """A CVE record that names WRG-11 without a published advisory of ours behind it."""
+
+    def test_credit_is_listed_and_kept_apart_from_the_advisory_count(self):
+        page, table = g.readme(PROFILE, SNAP), g.records(PROFILE, SNAP)
+        c = PROFILE["cve_credits"][0]
+        panel, details = visible(page)[:2]
+        self.assertIn(f"Advisories ...... {COUNT} published, {CVES} with a CVE", panel)
+        self.assertIn(f"CVE credit ...... {len(PROFILE['cve_credits'])} more, {c['name']} {c['id']}", panel)
+        self.assertTrue(any(x.startswith(f"{c['id']}  {c['name']}, {c['severity']}, ") for x in details))
+        self.assertIn(f"## CVE credits ({len(PROFILE['cve_credits'])})", table)
+        self.assertIn(f"[{c['id']}](https://www.cve.org/CVERecord?id={c['id']})", table)
+
+    def test_no_credit_leaves_no_empty_line_or_table(self):
+        bare = {**PROFILE, "cve_credits": []}
+        self.assertNotIn("CVE credit", g.readme(bare, SNAP))
+        self.assertNotIn("CVE credits", g.records(bare, SNAP))
+
+    def test_credit_whose_cve_reached_an_advisory_is_counted_once(self):
+        snap = copy.deepcopy(SNAP)
+        snap["advisories"][0]["cve"] = PROFILE["cve_credits"][0]["id"]
+        self.assertNotIn("CVE credit", g.readme(PROFILE, snap))
+        self.assertNotIn("CVE credits", g.records(PROFILE, snap))
+
+
 if __name__ == "__main__":
     unittest.main()
