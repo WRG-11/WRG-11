@@ -1,6 +1,22 @@
 {
   "advisories": [
     {
+      "id": "GHSA-qcjm-jfg5-8847",
+      "repo": "mpkasp/django-bom",
+      "url": "https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847",
+      "summary": "Users could read, change and delete another organization's data",
+      "published": "2026-12-28T17:59:45Z",
+      "severity": "High",
+      "score": 8.8,
+      "cwe": [
+        "CWE-352",
+        "CWE-639",
+        "CWE-862"
+      ],
+      "cve": null,
+      "patched": "1.391"
+    },
+    {
       "id": "GHSA-qcrv-qggf-c95c",
       "repo": "walidboulanouar/freefall",
       "url": "https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c",

@@ -2,10 +2,11 @@
 
 Every published advisory, merged detection template and vendor credit. Reports still in coordinated disclosure are not listed or counted.
 
-## Published advisories (7)
+## Published advisories (8)
 
 | Published | Finding | Weakness | Severity | Fix |
 |---|---|---|---|---|
+| Dec 2026 | Django BOM: Many views checked the user's role in their own organization but loaded the record by its ID without checking which organization owned it. A signed-in user could read bills of materials and edit or delete parts that belonged to another organization. Where sign-up was open, anyone could do this.<br>[GHSA-qcjm-jfg5-8847](https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847) | CWE-352, CWE-639, CWE-862 | High 8.8 | fixed in 1.391 |
 | Dec 2026 | Freefall: The Windows deny list missed variants of commands it already denied, such as iex(...) and powershell -ec. When the safety gate fell back to its offline check, those lines could run in a focused terminal with no confirmation.<br>[GHSA-qcrv-qggf-c95c](https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c) | CWE-184 | Low | fixed in 0.3.0 |
 | Dec 2026 | Agenta: The read-only Viewer role could read the stored LLM provider API keys in plaintext. When I reported it, the sibling API-key permission started at Developer.<br>[GHSA-rvr2-7mqv-j3g9](https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9) | CWE-200, CWE-269 | Medium 6.5 | fixed in 0.133.3 |
 | Dec 2026 | OpenAthlete: The Garmin webhook took unsigned bodies, though the Polar and Suunto webhooks in the same module verify theirs. Anyone who knew a user's Garmin ID could revoke the link or write activities into their calendar.<br>[GHSA-9g8m-3434-chjh](https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh) | CWE-306 | Medium 4.8 | fixed after 1.12.1 |

@@ -1,6 +1,7 @@
 {
   "about": "Hand-written half of the profile. Everything measurable comes from GitHub and is stored in snapshot.json. Repositories in 'watch' are checked every night for published advisories that credit WRG-11; add a repository here only after its first advisory is public.",
   "watch": {
+    "mpkasp/django-bom": "Django BOM",
     "walidboulanouar/freefall": "Freefall",
     "Agenta-AI/agenta": "Agenta",
     "openathleteorg/openathlete": "OpenAthlete",
@@ -9,6 +10,10 @@
     "pelican-dev/panel": "Pelican"
   },
   "advisories": {
+    "GHSA-qcjm-jfg5-8847": {
+      "line": "Users could edit another organization's parts",
+      "text": "Many views checked the user's role in their own organization but loaded the record by its ID without checking which organization owned it. A signed-in user could read bills of materials and edit or delete parts that belonged to another organization. Where sign-up was open, anyone could do this."
+    },
     "GHSA-qcrv-qggf-c95c": {
       "line": "Windows deny list missed command variants",
       "text": "The Windows deny list missed variants of commands it already denied, such as iex(...) and powershell -ec. When the safety gate fell back to its offline check, those lines could run in a focused terminal with no confirmation."

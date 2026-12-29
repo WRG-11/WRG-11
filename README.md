@@ -8,18 +8,18 @@
 <b>WW      WW  RR    RR    GGGGGG</b>   Reports .... Private, coordinated
 
 - <b>Track record</b> -------------------------------------------------------
-Advisories ...... 7 published, 1 with a CVE
+Advisories ...... 8 published, 1 with a CVE
 Sigma rules ..... 415 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
 - <b>Latest advisories</b> --------------------------------------------------
+Dec 2026  <a href="https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847">Django BOM</a>   Users could edit another organization&#x27;s parts
 Dec 2026  <a href="https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c">Freefall</a>     Windows deny list missed command variants
 Dec 2026  <a href="https://github.com/Agenta-AI/agenta/security/advisories/GHSA-rvr2-7mqv-j3g9">Agenta</a>       Viewers could read stored LLM provider keys
 Dec 2026  <a href="https://github.com/openathleteorg/openathlete/security/advisories/GHSA-9g8m-3434-chjh">OpenAthlete</a>  Garmin webhook accepted unsigned requests
 Aug 2026  <a href="https://github.com/OneUptime/oneuptime/security/advisories/GHSA-wc96-jm46-37hh">OneUptime</a>    Resend-code route skipped the ownership check
 Jul 2026  <a href="https://github.com/camwhi-te/jex/security/advisories/GHSA-9xwv-p7r5-5h5p">Jexactyl</a>     Free orders could renew another user&#x27;s server
-Jul 2026  <a href="https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5">Pelican</a>      6 of 14 mount endpoints ignored the key scope
 
 Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" alt="" height="14"></a>
 </pre>
@@ -28,6 +28,14 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 <summary><code>advisories</code> what was wrong, and what fixed it</summary>
 
 <pre>
+<a href="https://github.com/mpkasp/django-bom/security/advisories/GHSA-qcjm-jfg5-8847">GHSA-qcjm-jfg5-8847</a>  <b>Django BOM</b>, High 8.8
+  Many views checked the user&#x27;s role in their own organization but
+  loaded the record by its ID without checking which organization
+  owned it. A signed-in user could read bills of materials and edit or
+  delete parts that belonged to another organization. Where sign-up
+  was open, anyone could do this.
+  CWE-352, CWE-639, CWE-862, fixed in 1.391
+
 <a href="https://github.com/walidboulanouar/freefall/security/advisories/GHSA-qcrv-qggf-c95c">GHSA-qcrv-qggf-c95c</a>  <b>Freefall</b>, Low
   The Windows deny list missed variants of commands it already denied,
   such as iex(...) and powershell -ec. When the safety gate fell back
@@ -59,12 +67,6 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
   check, though the paid flow had one. With billing enabled, any
   logged-in user could renew or unsuspend another tenant&#x27;s server.
   CWE-639, <a href="https://www.cve.org/CVERecord?id=CVE-2026-107854">CVE-2026-107854</a>, fixed in 4.0.5
-
-<a href="https://github.com/pelican/panel/security/advisories/GHSA-43h8-3896-wqv5">GHSA-43h8-3896-wqv5</a>  <b>Pelican</b>, Medium 4.7
-  6 of the 14 mount endpoints in the Application API skipped the ACL
-  check the other 8 enforce, so an API key scoped mounts: none could
-  still call them.
-  CWE-862, fixed in 1.0.0-beta35
 
 <a href="https://usezn.com/security/">SEC-2026-01</a>  <b>zn</b>, High, Sep 2026
   Control-plane endpoints checked the tenant key but not its role, so
