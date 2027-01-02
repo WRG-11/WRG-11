@@ -159,32 +159,32 @@
   "sigma": {
     "categories": {
       "code_review": 9,
-      "collection": 24,
+      "collection": 22,
       "command_and_control": 31,
-      "credential_access": 40,
-      "defense_impairment": 14,
+      "credential_access": 37,
+      "defense_impairment": 16,
       "discovery": 9,
-      "execution": 55,
-      "exfiltration": 13,
-      "impact": 54,
-      "initial_access": 69,
+      "execution": 49,
+      "exfiltration": 12,
+      "impact": 52,
+      "initial_access": 65,
       "lateral_movement": 8,
-      "persistence": 29,
-      "privilege_escalation": 16,
-      "reconnaissance": 2,
-      "resource_development": 8,
-      "stealth": 31
+      "persistence": 28,
+      "privilege_escalation": 20,
+      "reconnaissance": 3,
+      "resource_development": 7,
+      "stealth": 21
     },
     "status": {
-      "experimental": 374,
-      "test": 38
+      "experimental": 358,
+      "test": 31
     }
   },
   "projects": [
     {
       "name": "ai-security-toolkit",
       "url": "https://github.com/WRG-11/ai-security-toolkit",
-      "description": "Prompt injection detector, LLM vulnerability scanner and LLM firewall in standard-library Python, with two vulnerable labs and CTF solver code."
+      "description": "Prompt injection detector, LLM vulnerability scanner and LLM firewall in Python with no dependencies, plus two deliberately vulnerable labs and CTF solver code."
     },
     {
       "name": "desktop-automation-mcp",
@@ -194,12 +194,12 @@
     {
       "name": "devguard-scan",
       "url": "https://github.com/WRG-11/devguard-scan",
-      "description": "Secret scanner that runs in your browser and in CI from the same scan.js. Paste code or drop files and it reports leaked API keys, tokens and private-key blocks, with the value redacted; nothing is uploaded. Also ships a Node CLI and a GitHub Action with SARIF output."
+      "description": "Secret scanner for your browser and for CI. Reports leaked API keys, tokens and private keys with the value redacted. In the browser, nothing is uploaded."
     },
     {
       "name": "mcp-objauthz-lab",
       "url": "https://github.com/WRG-11/mcp-objauthz-lab",
-      "description": "Vulnerable-by-design MCP server for learning object-level / cross-tenant authorization (BOLA/IDOR) bugs, plus Semgrep rules that find the same shapes in JavaScript/TypeScript, Python, Go, Rust, Java, Kotlin, C#, PHP, Ruby and Swift MCP servers - shipped as a GitHub Action with SARIF output."
+      "description": "Deliberately vulnerable MCP server for learning broken object-level authorization (BOLA/IDOR), with Semgrep rules that look for the same flaws in your own server."
     },
     {
       "name": "osint-trust-envelope",
@@ -209,7 +209,7 @@
     {
       "name": "wrg-sigma-rules",
       "url": "https://github.com/WRG-11/wrg-sigma-rules",
-      "description": "Sigma rules for ransomware, threat actors and vulnerabilities disclosed in AI/LLM apps and MCP servers, with multi-backend conversion and an MCP server for Claude Code, Codex and Cursor. CI-pinned claims."
+      "description": "Sigma rules for attacks on AI applications and MCP servers, ransomware and known threat groups, with an MCP server that drafts, checks and converts rules."
     }
   ]
 }

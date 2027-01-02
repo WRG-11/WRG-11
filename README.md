@@ -10,7 +10,7 @@
 - <b>Track record</b> -------------------------------------------------------
 Advisories ...... 9 published, 1 with a CVE
 CVE credit ...... 1 more, <a href="https://www.cve.org/CVERecord?id=CVE-2026-92815">changedetection.io CVE-2026-92815</a>
-Sigma rules ..... 412 in 16 categories
+Sigma rules ..... 389 in 16 categories
 Nuclei .......... 4 templates merged upstream
 Vendor credit ... 1, <a href="https://usezn.com/security/">zn SEC-2026-01</a>
 
@@ -104,27 +104,27 @@ Full list ....... <a href="RECORDS.md">RECORDS.md <img src="assets/cursor.svg" a
 </details>
 
 <details>
-<summary><code>sigma</code> 412 rules by category</summary>
+<summary><code>sigma</code> 389 rules by category</summary>
 
 <pre>
-█ = 2 rules. By status: 374 experimental, 38 test, none stable.
+█ = 2 rules. By status: 358 experimental, 31 test, none stable.
 
-initial access        ██████████████████████████████████▌ 69
-execution             ███████████████████████████▌ 55
-impact                ███████████████████████████ 54
-credential access     ████████████████████ 40
+initial access        ████████████████████████████████▌ 65
+impact                ██████████████████████████ 52
+execution             ████████████████████████▌ 49
+credential access     ██████████████████▌ 37
 command and control   ███████████████▌ 31
-stealth               ███████████████▌ 31
-persistence           ██████████████▌ 29
-collection            ████████████ 24
-privilege escalation  ████████ 16
-defense impairment    ███████ 14
-exfiltration          ██████▌ 13
+persistence           ██████████████ 28
+collection            ███████████ 22
+stealth               ██████████▌ 21
+privilege escalation  ██████████ 20
+defense impairment    ████████ 16
+exfiltration          ██████ 12
 code review           ████▌ 9
 discovery             ████▌ 9
 lateral movement      ████ 8
-resource development  ████ 8
-reconnaissance        █ 2
+resource development  ███▌ 7
+reconnaissance        █▌ 3
 </pre>
 
 </details>
